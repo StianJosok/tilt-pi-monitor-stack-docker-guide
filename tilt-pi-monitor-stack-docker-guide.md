@@ -13,6 +13,13 @@ To get started, you need to have a Tilt Pi installed on a Raspberry Pi with an a
 
 Once you've completed the installation, you’ll have a working Tilt Pi ready to connect with your Tilt Hydrometer.
 
+**You need a 64-bit OS.** InfluxDB 2 does not run on a 32-bit OS, and Tilt Pi images come in both 32-bit and 64-bit versions. Check which one you have before you start:
+
+    dpkg --print-architecture
+
+- `arm64`: you have a 64-bit OS and can continue.
+- `armhf`: you have a 32-bit OS. Install a 64-bit OS first, otherwise InfluxDB will fail to download with the error `no matching manifest for linux/arm`. Reinstalling wipes the SD card.
+
 ---
 
 ## Setting Up Docker and Docker Compose
