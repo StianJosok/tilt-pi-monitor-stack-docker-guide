@@ -123,7 +123,7 @@ services:
       - tilt-pi-network
 
   telegraf_tilt-pi-scraper:
-    image: telegraf:latest
+    image: telegraf:1.41.0
     container_name: telegraf_tilt-pi-scraper
     restart: unless-stopped
     environment:
@@ -397,7 +397,7 @@ Paste the following content into the file, ensuring the paths align with your pi
 ```
 services:
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     container_name: grafana
     restart: unless-stopped
     user: '0'
