@@ -12,6 +12,7 @@ This guide explains how to set up a monitoring stack using Docker, InfluxDB, Tel
 
 ## Prerequisites
 - A Raspberry Pi running a **64-bit OS** (I have tested with 3b+ but not lower spec)
+    - Check with `dpkg --print-architecture`. It must return `arm64` (Pi) or `amd64` (x86). `armhf` is 32-bit and will not work.
 - A functioning Tilt Hydrometer with a functioning UI
     - [Install Tilt Pi on Raspbian Bookworm](https://tilthydrometer.com/blogs/news/install-tilt-pi-on-raspbian-buster-compatible-with-all-rpi-models-including-rpi-4) (for a clean or existing Raspberry Pi installation).
     - [Set Up Tilt Pi (Pre-installed Image)](https://tilthydrometer.com/blogs/news/how-to-set-up-tilt-pi-part-1) (for using a pre-installed image).
