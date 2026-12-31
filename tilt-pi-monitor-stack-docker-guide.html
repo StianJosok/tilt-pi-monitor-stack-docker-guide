@@ -8,6 +8,13 @@
 <li><a href="https://tilthydrometer.com/blogs/news/how-to-set-up-tilt-pi-part-1" rel="nofollow">Set Up Tilt Pi (Pre-installed Image)</a> (for using a pre-installed image).</li>
 </ul>
 <p>Once you've completed the installation, you’ll have a working Tilt Pi ready to connect with your Tilt Hydrometer.</p>
+<p><strong>You need a 64-bit OS.</strong> InfluxDB 2 does not run on a 32-bit OS, and Tilt Pi images come in both 32-bit and 64-bit versions. Check which one you have before you start:</p>
+<pre class="notranslate"><code class="notranslate">dpkg --print-architecture
+</code></pre>
+<ul>
+<li><code class="notranslate">arm64</code>: you have a 64-bit OS and can continue.</li>
+<li><code class="notranslate">armhf</code>: you have a 32-bit OS. Install a 64-bit OS first, otherwise InfluxDB will fail to download with the error <code class="notranslate">no matching manifest for linux/arm</code>. Reinstalling wipes the SD card.</li>
+</ul>
 <hr>
 <h2>Setting Up Docker and Docker Compose</h2>
 <p>To build our monitoring stack, we’ll use Docker containers. If you're new to Docker, it's a tool for running applications in lightweight, isolated environments called containers. You can learn more about it from <a href="https://docs.docker.com/get-started/docker-overview/" rel="nofollow">Docker's official documentation</a>.</p>
@@ -75,7 +82,7 @@
       - <span class="pl-s">tilt-pi-network</span>
 
   <span class="pl-ent">telegraf_tilt-pi-scraper</span>:
-    <span class="pl-ent">image</span>: <span class="pl-s">telegraf:latest</span>
+    <span class="pl-ent">image</span>: <span class="pl-s">telegraf:1.41.0</span>
     <span class="pl-ent">container_name</span>: <span class="pl-s">telegraf_tilt-pi-scraper</span>
     <span class="pl-ent">restart</span>: <span class="pl-s">unless-stopped</span>
     <span class="pl-ent">environment</span>:
@@ -281,7 +288,7 @@ cd grafana
 <p>Paste the following content into the file, ensuring the paths align with your pi username:</p>
 <pre class="notranslate"><code class="notranslate">services:
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.4.1
     container_name: grafana
     restart: unless-stopped
     user: '0'
